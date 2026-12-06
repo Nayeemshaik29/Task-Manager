@@ -1,12 +1,73 @@
-# Task-Manager
-Task Manager App built with the MERN stack. Here are the functionalities implemented in this project:
+# Task Manager 📋
 
-1. User Dashboard – View assigned tasks, track progress, and get task insights.
-2. Task Management – Create, update, and track tasks with due dates and priorities.
-3. Automated Status Updates – Task status changes automatically based on the checklist.
-4. Team Collaboration – Assign tasks to multiple users and track completion.
-5. Priority & Progress Tracking – Categorize tasks by priority and monitor completion levels.
-6. Task Report Downloads – Export task data for analysis and tracking.
-7. Attachments Support – Add and access task-related file links easily.
-8. Mobile Responsive UI – Seamless experience on desktop, tablet, and mobile.
-9.Intuitive Navigation – Clean sidebar menu for quick access to tasks and dashboard.
+> A **MERN-stack** team task manager with role-based access, checklist-driven status, dashboards and Excel report export.
+
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)
+![Node](https://img.shields.io/badge/Node.js-Express-339933?logo=nodedotjs&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?logo=mongodb&logoColor=white)
+![JWT](https://img.shields.io/badge/Auth-JWT-000000?logo=jsonwebtokens)
+
+## ✨ Features
+
+- 📊 **Dashboards**: admin and per-user views with pie and bar charts (Recharts)
+- ✅ **Task management**: priority (Low / Medium / High), due dates, status (Pending / In Progress / Completed)
+- 🔁 **Automatic status**: ticking checklist items updates the task status
+- 👥 **Team collaboration**: assign a task to several users, track completion
+- 📎 **Attachments**: attach links to tasks
+- 📥 **Reports**: export tasks and per-user reports to Excel
+- 🔐 **Role-based access**: admin-only create, delete, user list and exports
+- 📱 **Responsive UI** with a sidebar navigation
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+    U["👤 Admin / Member"] --> FE["React + Vite<br/>Tailwind · Axios · Recharts"]
+    FE -->|REST + JWT| BE["Express API"]
+    subgraph BE_["Backend"]
+        BE --> MW["protect / adminOnly<br/>middleware"]
+        MW --> CT["Controllers<br/>auth · users · tasks · reports"]
+    end
+    CT --- DB[("MongoDB<br/>User · Task")]
+    CT --> UP["Multer uploads<br/>profile photos"]
+    CT --> XL["ExcelJS<br/>report export"]
+```
+
+## 🔌 API
+
+| Method | Endpoint | Access |
+|---|---|---|
+| POST | `/api/auth/register`, `/api/auth/login` | Public |
+| GET / PUT | `/api/auth/profile` | Authenticated |
+| GET | `/api/users`, `/api/users/:id` | Admin / Authenticated |
+| GET / POST | `/api/tasks` | Authenticated / Admin |
+| GET / PUT / DELETE | `/api/tasks/:id` | Authenticated / Admin for delete |
+| PUT | `/api/tasks/:id/status`, `/api/tasks/:id/todo` | Authenticated |
+| GET | `/api/tasks/dashboard-data`, `/user-dashboard-data` | Authenticated |
+| GET | `/api/reports/export/tasks`, `/export/users` | Admin |
+
+## 🚀 Getting Started
+
+```bash
+# backend
+cd backend
+# create backend/.env with: PORT, MONGO_URI, JWT_SECRET, ADMIN_INVITE_TOKEN, CLIENT_URL
+npm install && npm run dev
+
+# frontend
+cd frontend/Task-Manager
+npm install && npm run dev
+```
+
+## 📁 Structure
+
+```
+backend/   controllers · models · routes · middlewares · config
+frontend/  Task-Manager/src  (components, pages, layouts)
+```
+
+---
+
+<p align="center">Built by <a href="https://github.com/Nayeemshaik29"><b>Shaik Nayeem Basha</b></a> · <a href="https://nayeem-shaik.vercel.app">Portfolio</a></p>
