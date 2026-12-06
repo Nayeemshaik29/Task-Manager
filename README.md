@@ -1,5 +1,7 @@
 # Task Manager 📋
 
+<p align="center"><img src="docs/banner.svg" width="100%" alt="Task Manager banner"/></p>
+
 > A **MERN-stack** team task manager with role-based access, checklist-driven status, dashboards and Excel report export.
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
