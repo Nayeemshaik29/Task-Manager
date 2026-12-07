@@ -22,6 +22,22 @@
 - 🔐 **Role-based access**: admin-only create, delete, user list and exports
 - 📱 **Responsive UI** with a sidebar navigation
 
+## 📸 Screenshots
+
+<p align="center"><img src="docs/shot-dashboard.jpg" width="100%" alt="Admin dashboard with task distribution donut, priority bar chart and recent tasks"/></p>
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/shot-tasks.jpg" width="420" alt="Task board with status tabs, progress bars and assignee avatars"/><br/><b>📋 Manage tasks</b><br/><sub>Status tabs, checklist progress, assignees</sub></td>
+    <td align="center"><img src="docs/shot-team.jpg" width="420" alt="Team members with pending, in-progress and completed counts"/><br/><b>👥 Team members</b><br/><sub>Per-member workload at a glance</sub></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="docs/shot-login.jpg" width="640" alt="Login screen"/><br/><b>🔐 Login</b></td>
+  </tr>
+</table>
+
+<sub>Captured from the production build with fictional data (the API was mocked, no database needed).</sub>
+
 ## 🏗️ Architecture
 
 ```mermaid
